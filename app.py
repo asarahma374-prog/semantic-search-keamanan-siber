@@ -505,6 +505,7 @@ if page=='Pencarian':
         with col:
             st.button(example,on_click=set_query,args=(example,),key='example_'+example,use_container_width=True)
     if run:
+        st.session_state.pop('search_result',None)
         if not q.strip():
             st.warning('Masukkan query terlebih dahulu.')
         else:
@@ -517,7 +518,7 @@ if page=='Pencarian':
                     else:
                         system=prepare_retrieval(docs)
                         if method=='Semantic Search':
-                            _,_,_,owners,model,emb=system
+                            _,_,_,_,owners,model,emb=system
                             ranking=rank_semantic(q,model,emb,owners,len(docs),k)
                         else: ranking=all_rankings(q,docs,system)[method][:k]
                 st.session_state['search_result']=(q,method,k,ranking,time.perf_counter()-start)
